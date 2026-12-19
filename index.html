@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Joyitas City · Gemas naturales bajo pedido</title>
+<meta name="description" content="Collares, anillos y dijes con gemas naturales y plata 925, bajo pedido. Cotiza por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Joyitas City">
+<meta property="og:title" content="Joyitas City · Gemas naturales bajo pedido">
+<meta property="og:description" content="Collares, anillos y dijes con gemas naturales y plata 925. Cotiza por WhatsApp.">
+<meta property="og:image" content="https://TUUSUARIO.github.io/TUREPO/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://TUUSUARIO.github.io/TUREPO/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:#FAF9F7;color:#1E1E1E;font-family:Inter,system-ui,sans-serif;margin:0}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #5C1F2B;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useMemo, useEffect } = React;
+
+/* ============================================================
+   CONFIGURACIÓN Y PRODUCTOS — EDITA SOLO ESTE BLOQUE
+   ============================================================ */
+const CONFIG = {
+  whatsapp: "593984960275",        // WhatsApp Business (código de país, sin + ni espacios)
+  instagram: "joyitas_city",
+  abonoPct: 50,                    // % de abono inicial (se refleja en pasos y políticas)
+  tiempoEntrega: "15 a 25 días hábiles",
+  moneda: "$",
+  mostrarPrecio: true,             // false = oculta los precios referenciales
+};
+
+/* Un producto por línea. fotos: rutas dentro de la carpeta img/ (si hay 2, se puede alternar).
+   precio = referencial/aproximado. Al agregar un producto nuevo, pásame la foto y regenero las páginas para compartir (carpeta p/). */
+const PRODUCTOS = [
+  {"id": "jc-001", "nombre": "Collar de amatista con dije de cuarzo rosa", "cat": "Collares", "gemas": "Amatista facetada, cuarzo rosa", "desc": "Cuentas facetadas de amatista en tonos lavanda y violeta, con un dije ovalado de cuarzo rosa en cabujón engastado en plata 925. Suave, romántico y fácil de combinar.", "precio": 40, "fotos": ["img/jc-001.jpg"]},
+  {"id": "jc-002", "nombre": "Anillo solitario con baguettes", "cat": "Anillos", "gemas": "Piedra central brillante, baguettes laterales", "desc": "Piedra central redonda acompañada por dos baguettes a los lados, sobre un aro fino de plata 925. Un solitario clásico y discreto para el día a día.", "precio": 20, "fotos": ["img/jc-002.jpg"]},
+  {"id": "jc-003", "nombre": "Realzador de anillo en pavé", "cat": "Anillos", "gemas": "Pavé de piedras brillantes", "desc": "Banda curva doble con pavé de piedras brillantes en plata 925, pensada para acompañar y realzar un anillo solitario.", "precio": 25, "fotos": ["img/jc-003.jpg"]},
+  {"id": "jc-004", "nombre": "Collar de perlas con dije de ágata y mariposa", "cat": "Collares", "gemas": "Perlas, ágata natural, microcircones", "desc": "Hilo de perlas con broche en plata 925 y un dije de ágata natural verde bajo una mariposa de microcircones. Una pieza exclusiva y delicada.", "precio": 39, "fotos": ["img/jc-004.jpg"]},
+  {"id": "jc-005", "nombre": "Dijes corazón en plata 925 y plata con baño de oro", "cat": "Dijes", "gemas": "Corazón en pavé y en baguettes", "desc": "Dos versiones del mismo símbolo: un corazón doble con pavé en plata 925 y un corazón de baguettes en plata con baño de oro.", "precio": 50, "fotos": ["img/jc-005.jpg"]},
+  {"id": "jc-006", "nombre": "Collar heishi de topacio London Blue", "cat": "Collares", "gemas": "Topacio London Blue", "desc": "Cuentas heishi facetadas de topacio London Blue, de un azul profundo, con dije de topacio azul rodeado de halo en plata con baño de oro.", "precio": 78, "fotos": ["img/jc-006.jpg"]},
+  {"id": "jc-007", "nombre": "Collar de aguamarina con dije de esmeralda", "cat": "Collares", "gemas": "Aguamarina, esmeralda natural", "desc": "Cuentas facetadas de aguamarina en degradé celeste y un dije de esmeralda natural engastada con garras en plata 925.", "precio": 40, "fotos": ["img/jc-007.jpg"]},
+  {"id": "jc-008", "nombre": "Collar de rubí facetado con dije de zafiro", "cat": "Collares", "gemas": "Rubí, zafiro", "desc": "Cuentas facetadas de rubí en rojo intenso con un dije de zafiro azul profundo en corte oval, engastado en plata 925.", "precio": 40, "fotos": ["img/jc-008.jpg"]},
+  {"id": "jc-009", "nombre": "Collar heishi de amatista con dije de aguamarina", "cat": "Collares", "gemas": "Amatista, aguamarina natural", "desc": "Cuentas heishi de amatista en degradé de violetas, broche de plata 925 y un dije de aguamarina natural en corte trapecio.", "precio": 50, "fotos": ["img/jc-009.jpg", "img/jc-009b.jpg"]},
+  {"id": "jc-010", "nombre": "Collar de turquesa con dije de amatista", "cat": "Collares", "gemas": "Turquesa, amatista", "desc": "Cuentas redondas de turquesa con espaciadores plateados y un dije de amatista en corte cojín engastado en plata 925.", "precio": 54, "fotos": ["img/jc-010.jpg"]},
+  {"id": "jc-011", "nombre": "Collar de turquesa con dije de cuarzo ahumado", "cat": "Collares", "gemas": "Turquesa, cuarzo ahumado", "desc": "Hilo de turquesa celeste con un dije rectangular de cuarzo ahumado en corte esmeralda y engaste de plata 925.", "precio": 60, "fotos": ["img/jc-011.jpg"]}
+];
+/* ============================ FIN DE LA CONFIGURACIÓN ============================ */
+
+const CATS = ["Todos", "Collares", "Anillos", "Dijes"];
+const POLITICAS = [
+  ["Disponibilidad con proveedor", "Todas las piezas bajo pedido están sujetas a disponibilidad al momento de confirmar. Antes de realizar cualquier pago, te confirmamos stock, precio final y tiempo estimado por WhatsApp Business."],
+  ["Abono y reserva", `Una vez confirmada la disponibilidad, el pedido se gestiona con un abono inicial (${CONFIG.abonoPct}%). El saldo restante se cancela antes de la entrega o envío.`],
+  ["Tiempos de entrega", `El plazo estimado de llegada suele ser de ${CONFIG.tiempoEntrega} desde la confirmación del abono. Los envíos nacionales e internacionales pueden presentar variaciones por trámites de transporte o aduana.`],
+  ["Variaciones naturales", "Las gemas naturales son únicas; pueden presentar ligeras variaciones de tono, brillo o inclusiones propias del mineral respecto a las fotos de referencia."],
+  ["Cancelaciones y cambios", "Al ser pedidos gestionados exclusivamente para ti, una vez confirmado el abono y realizada la orden con el proveedor no se admiten cambios ni devoluciones."],
+  ["Engastes en plata 925", "Todos nuestros trabajos de engaste y joyería a medida se realizan exclusivamente en plata 925 artesanal. Una vez confirmado el diseño y las medidas, trabajamos tu pieza hasta entregarla terminada."],
+];
+
+const BASE = location.origin + location.pathname.replace(/[^/]*$/, "");
+const money = (n) => CONFIG.moneda + n;
+const wa = (t) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const cotizar = (p) => wa(`Hola Joyitas City, quisiera cotizar este artículo (disponibilidad, precio final y tiempo de entrega):\n\n• ${p.nombre}\n• Código: ${p.id.toUpperCase()}\n• Gemas: ${p.gemas}\n• Precio referencial: desde ${money(p.precio)}\n• Enlace: ${BASE}p/${p.id}.html`);
+
+async function compartir(p, setMsg) {
+  const url = `${BASE}p/${p.id}.html`;
+  try { if (navigator.share) { await navigator.share({ title: `${p.nombre} · Joyitas City`, text: `${p.nombre} · Joyitas City`, url }); return; } }
+  catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); setMsg("Enlace copiado"); }
+  catch (e) { window.open(wa(`${p.nombre} · Joyitas City\n${url}`), "_blank"); }
+  setTimeout(() => setMsg(""), 2200);
+}
+
+function Card({ p }) {
+  const [i, setI] = useState(0);
+  const [msg, setMsg] = useState("");
+  const n = p.fotos.length;
+  return (
+    <article id={p.id} className="flex flex-col">
+      <div className="relative aspect-[9/14] overflow-hidden bg-stone-100">
+        <img src={p.fotos[i]} alt={p.nombre} loading="lazy" className="w-full h-full object-cover" />
+        {n > 1 && <button onClick={() => setI((i + 1) % n)} className="absolute bottom-2 right-2 bg-white/90 text-xs px-2 py-1">Ver foto {((i + 1) % n) + 1}</button>}
+      </div>
+      <h3 className="serif text-xl leading-tight mt-3">{p.nombre}</h3>
+      <p className="text-xs text-stone-500 mt-1">{p.gemas}</p>
+      <p className="text-sm text-stone-700 mt-2 leading-relaxed">{p.desc}</p>
+      {CONFIG.mostrarPrecio && <p className="text-xs text-stone-500 mt-2">Precio referencial desde <b className="text-sm text-stone-900">{money(p.precio)}</b></p>}
+      <div className="grid gap-2 mt-auto pt-4">
+        <a href={cotizar(p)} target="_blank" rel="noopener noreferrer" className="text-center text-xs bg-[#1E1E1E] text-white py-2.5 hover:bg-[#5C1F2B] transition">Cotizar por WhatsApp</a>
+        <button onClick={() => compartir(p, setMsg)} className="text-xs border border-stone-300 py-2.5 hover:border-stone-800 transition">{msg || "Compartir producto"}</button>
+      </div>
+    </article>
+  );
+}
+
+function App() {
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("Todos");
+  const [pol, setPol] = useState(-1);
+  const lista = useMemo(() => PRODUCTOS.filter((p) =>
+    (cat === "Todos" || p.cat === cat) &&
+    (!q.trim() || `${p.nombre} ${p.gemas} ${p.id}`.toLowerCase().includes(q.trim().toLowerCase()))), [q, cat]);
+  useEffect(() => { if (location.hash.length > 1) setTimeout(() => { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }, 300); }, []);
+  const pasos = [
+    ["Elige y cotiza", "Toca «Cotizar por WhatsApp» en la joya que te guste. Confirmamos disponibilidad real, precio final y tiempo de entrega."],
+    ["Reserva con abono", `Reservas con un abono inicial (${CONFIG.abonoPct}%) por transferencia, depósito o tarjeta (link de pago).`],
+    ["Recibe tu joya", `Llega en ${CONFIG.tiempoEntrega}, lista para entregar. Envío con Servientrega o retiro coordinado.`],
+  ];
+  return (
+    <div>
+      <header className="sticky top-0 z-40 bg-[#FAF9F7]/95 backdrop-blur border-b border-stone-200">
+        <div className="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between">
+          <a href="#top" className="flex items-center gap-3">
+            <img src="img/logo.png" alt="Joyitas City" className="w-10 h-10 rounded-full" />
+            <span className="leading-tight">
+              <span className="serif text-xl tracking-[0.18em] font-medium block">JOYITAS CITY</span>
+              <span className="text-[10px] tracking-[0.2em] text-stone-500">Gemas Naturales · Bajo Pedido</span>
+            </span>
+          </a>
+          <a href="#politicas" className="text-xs text-stone-500 hover:text-stone-900">Políticas</a>
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="max-w-2xl mx-auto px-5 pt-12 pb-10 text-center">
+          <img src="img/logo.png" alt="" className="w-28 h-28 rounded-full mx-auto shadow-sm" />
+          <h1 className="serif text-4xl sm:text-6xl mt-6 leading-[1.05]">Gemas naturales seleccionadas bajo pedido</h1>
+          <p className="text-stone-600 mt-4 text-sm sm:text-base">Collares, anillos y dijes con gemas naturales y plata 925, hechos a tu medida.</p>
+          <a href="#catalogo" className="inline-block mt-7 bg-[#1E1E1E] text-white px-8 py-3 text-sm hover:bg-[#5C1F2B] transition">Ver catálogo</a>
+        </section>
+
+        <section id="catalogo" className="max-w-6xl mx-auto px-4 pb-14">
+          <div className="grid gap-3 sm:grid-cols-[1fr_auto] mb-3">
+            <input className="border border-stone-300 bg-white px-3 py-2 text-sm w-full" placeholder="Buscar por nombre, gema o código" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar" />
+            <div className="flex gap-2 overflow-x-auto">
+              {CATS.map((c) => <button key={c} onClick={() => setCat(c)} className={`px-4 py-2 text-sm border whitespace-nowrap ${cat === c ? "bg-[#1E1E1E] text-white border-[#1E1E1E]" : "border-stone-300 bg-white"}`}>{c}</button>)}
+            </div>
+          </div>
+          <p className="text-xs text-stone-500 mb-8">Los precios son referenciales y aproximados: cada joya tiene un valor distinto según sus gemas, medidas y diseño. El precio final se confirma por WhatsApp antes de cualquier pago.</p>
+          {lista.length === 0 && <p className="text-center text-stone-500 py-16 text-sm">No encontramos joyas con esa búsqueda. Escríbenos y la conseguimos bajo pedido.</p>}
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 gap-y-10 sm:gap-x-6">
+            {lista.map((p) => <Card key={p.id} p={p} />)}
+          </div>
+        </section>
+
+        <section className="bg-white border-y border-stone-200 py-14">
+          <div className="max-w-5xl mx-auto px-5">
+            <h2 className="serif text-3xl sm:text-4xl text-center mb-10">¿Cómo funciona bajo pedido?</h2>
+            <div className="grid sm:grid-cols-3 gap-8">
+              {pasos.map(([t, d], i) => (
+                <div key={t} className="text-center">
+                  <div className="serif text-5xl text-[#5C1F2B]">{i + 1}</div>
+                  <h3 className="font-medium mt-2">{t}</h3>
+                  <p className="text-sm text-stone-600 mt-2">{d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="politicas" className="max-w-2xl mx-auto px-5 py-14">
+          <h2 className="serif text-3xl sm:text-4xl text-center mb-8">Políticas de compra bajo pedido</h2>
+          <div className="border-t border-stone-300">
+            {POLITICAS.map(([t, d], i) => (
+              <div key={t} className="border-b border-stone-300">
+                <button onClick={() => setPol(pol === i ? -1 : i)} aria-expanded={pol === i} className="w-full flex justify-between items-center py-4 text-left text-sm">
+                  <span className="font-medium">{t}</span><span className="text-xl leading-none">{pol === i ? "−" : "+"}</span>
+                </button>
+                {pol === i && <p className="pb-4 text-sm text-stone-600">{d}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-stone-200 py-10 text-center text-sm text-stone-600 px-5">
+        <p className="serif text-xl tracking-[0.18em] text-stone-900">JOYITAS CITY</p>
+        <p className="mt-3 flex justify-center gap-6">
+          <a className="underline" href={`https://instagram.com/${CONFIG.instagram}`} target="_blank" rel="noopener noreferrer">Instagram @{CONFIG.instagram}</a>
+          <a className="underline" href={wa("Hola Joyitas City, quisiera más información.")} target="_blank" rel="noopener noreferrer">WhatsApp Business</a>
+        </p>
+        <p className="mt-4 text-xs text-stone-500 max-w-md mx-auto">Gemas naturales únicas, engastadas en plata 925. Pueden presentar variaciones propias del mineral respecto a las fotos de referencia.</p>
+      </footer>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
