@@ -45,7 +45,7 @@ const CONFIG = {
   whatsapp: "593984960275",        // WhatsApp Business (código de país, sin + ni espacios)
   instagram: "joyitas_city",
   abonoPct: 50,                    // % de abono inicial (se refleja en pasos y políticas)
-  tiempoEntrega: "15 a 25 días hábiles",
+  tiempoEntrega: "1 a 3 días laborables",
   moneda: "$",
   mostrarPrecio: true,             // false = oculta los precios referenciales
 };
@@ -69,11 +69,20 @@ const PRODUCTOS = [
   {"id": "jc-014", "nombre": "Dúo de collares con corazón y eslabones azules", "cat": "Collares", "gemas": "Dije de corazón, eslabones con detalles azules", "desc": "Dos collares para combinar: una cadena fina con un pequeño dije de corazón y otra de eslabones tipo marinero con detalles en azul.", "precio": 35, "fotos": ["img/jc-014.jpg"]},
   {"id": "jc-015", "nombre": "Anillo con moissanita y detalles vintage", "cat": "Anillos", "gemas": "Moissanita, plata 925", "desc": "Moissanita central sobre una corona de detalles estilo vintage con corazones calados, aro de plata 925 con pavé y rodinado de oro blanco.", "precio": 34, "fotos": ["img/jc-015.jpg"]},
   {"id": "jc-016", "nombre": "Aretes de malaquita natural con filigrana", "cat": "Aretes", "gemas": "Malaquita natural, plata 925", "desc": "Dos esferas de malaquita natural, de patrones únicos, separadas por un detalle de filigrana y colgadas de un gancho de plata 925.", "precio": 20, "fotos": ["img/jc-016.jpg"]},
-  {"id": "jc-017", "nombre": "Collar corazón con circonias, plata bañada en oro", "cat": "Collares", "gemas": "Circonias, plata 925 con baño de oro 18K", "desc": "Dije de corazón con circonias en plata de ley 925 bañada en oro de 18K, con fina cadena de eslabones.", "precio": 30, "fotos": ["img/jc-017.jpg"]}
+  {"id": "jc-017", "nombre": "Collar corazón con circonias, plata bañada en oro", "cat": "Collares", "gemas": "Circonias, plata 925 con baño de oro 18K", "desc": "Dije de corazón con circonias en plata de ley 925 bañada en oro de 18K, con fina cadena de eslabones.", "precio": 30, "fotos": ["img/jc-017.jpg"]},
+  {"id": "jc-018", "nombre": "Aretes de corazón doble en plata", "cat": "Aretes", "gemas": "Plata", "desc": "Dos corazones superpuestos, uno pulido y otro mate, que cuelgan de un botón con esfera. Sencillos y llamativos.", "precio": 20, "fotos": ["img/jc-018.jpg"]},
+  {"id": "jc-019", "nombre": "Collar de corazón con baguettes, plata con baño de oro", "cat": "Collares", "gemas": "Circonias, plata con baño de oro", "desc": "Dije de corazón calado rodeado de baguettes de circonia, con fina cadena dorada.", "precio": 30, "fotos": ["img/jc-019.jpg"]},
+  {"id": "jc-020", "nombre": "Dije caja de corazón en plata 925", "cat": "Dijes", "gemas": "Plata 925", "desc": "Dije en forma de corazón que se abre, con grabado ornamental en plata 925. Ideal para guardar un pequeño detalle especial.", "precio": 20, "fotos": ["img/jc-020.jpg", "img/jc-020b.jpg"]},
+  {"id": "jc-021", "nombre": "Collar con dije de topacio ahumado", "cat": "Collares", "gemas": "Topacio ahumado, circonias", "desc": "Dije de topacio ahumado en corte esmeralda con un detalle curvo de circonias, sobre cadena veneciana de plata.", "precio": 25, "fotos": ["img/jc-021.jpg"]},
+  {"id": "jc-022", "nombre": "Anillo de plata 925 con baguettes de citrino", "cat": "Anillos", "gemas": "Citrino, circonia", "desc": "Cuatro baguettes en tonos miel, dispuestos de forma escalonada, con una piedra brillante a un lado, en plata 925.", "precio": 17, "fotos": ["img/jc-022.jpg"]},
+  {"id": "jc-023", "nombre": "Anillo solitario corte esmeralda, plata con baño de oro", "cat": "Anillos", "gemas": "Circonia corte esmeralda", "desc": "Circonia de corte esmeralda sobre un aro fino de plata 925 con baño de oro. Un solitario discreto y elegante.", "precio": 18, "fotos": ["img/jc-023.jpg", "img/jc-023b.jpg"]},
+  {"id": "jc-024", "nombre": "Collar serpiente en plata de ley 925", "cat": "Collares", "gemas": "Gemas verdes, plata 925", "desc": "Dije serpentino pulido con escamas grabadas y ojos de gemas verdes, sobre cadena de plata 925. Diseño moderno y minimalista.", "precio": 25, "fotos": ["img/jc-024.jpg", "img/jc-024b.jpg"]},
+  {"id": "jc-025", "nombre": "Argollas de plata 925 con esferas bañadas en oro", "cat": "Aretes", "gemas": "Plata 925, esferas con baño de oro", "desc": "Argollas de plata de ley 925 con tres esferas de plata con baño de oro y cierre seguro.", "precio": 14, "fotos": ["img/jc-025.jpg"]},
+  {"id": "jc-026", "nombre": "Pulsera cordón en plata de ley 925", "cat": "Pulseras", "gemas": "Plata 925", "desc": "Eslabones trenzados en plata de ley 925 con cierre y terminales seguros. Clásica y fácil de combinar.", "precio": 15, "fotos": ["img/jc-026.jpg"]}
 ];
 /* ============================ FIN DE LA CONFIGURACIÓN ============================ */
 
-const CATS = ["Todos", "Collares", "Anillos", "Aretes", "Dijes"];
+const CATS = ["Todos", "Collares", "Anillos", "Aretes", "Dijes", "Pulseras"];
 const POLITICAS = [
   ["Disponibilidad con proveedor", "Todas las piezas bajo pedido están sujetas a disponibilidad al momento de confirmar. Antes de realizar cualquier pago, te confirmamos stock, precio final y tiempo estimado por WhatsApp Business."],
   ["Abono y reserva", `Una vez confirmada la disponibilidad, el pedido se gestiona con un abono inicial (${CONFIG.abonoPct}%). El saldo restante se cancela antes de la entrega o envío.`],
