@@ -1,0 +1,4 @@
+JOYITAS CITY - sitio para GitHub Pages
+Carpetas: img/ (fotos, logo e imágenes de vista previa)  |  p/ (una página por producto, para compartir)
+1) Cambia la URL de ejemplo por la tuya: ejecuta actualizar_url.py o reemplaza https://TUUSUARIO.github.io/TUREPO/ en index.html y p/*.html
+2) Sube todo (index.html, img, p) a la raíz de tu repositorio y activa GitHub Pages.
